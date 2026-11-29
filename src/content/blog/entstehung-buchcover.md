@@ -24,8 +24,6 @@ Die Gestaltung eines Buchcovers ist ein komplexer Prozess, der Kreativität, Tea
 
 Ramona hat verschiedene Entwürfe und Konzepte ausprobiert, mein Feedback eingeholt und anschliessend an jedem Detail gearbeitet. Die Farben, die Schriftarten und die Bilder mussten harmonieren und gleichzeitig die Spannung und die thematischen Schichten unserer Handlung vermitteln.
 
-![](/blog/Design-ohne-Titel.png)
-
 ## Ein Teil der Geschichte 📚
 
 ![](/blog/Huwiler-Mockup-TB-transparent-2.png)
