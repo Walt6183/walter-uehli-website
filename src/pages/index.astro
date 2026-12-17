@@ -16,7 +16,7 @@ const posts = (await getCollection('blog'))
 	<section class="hero">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<span class="eyebrow">{BOOK.series} · Erscheint {BOOK.releaseDate}</span>
+				<span class="eyebrow">{BOOK.series} · Erschienen am {BOOK.releaseDate}</span>
 				<h1>{CLAIM}</h1>
 				<p class="lead">
 					<strong class="book-title">{BOOK.title}</strong> – {BOOK.tagline}
@@ -29,7 +29,17 @@ const posts = (await getCollection('blog'))
 			</div>
 			<div class="hero-book">
 				<BookCover />
-				<span class="release-badge">Erscheint {BOOK.releaseDate}</span>
+				<form class="buy-ch" action="https://mypos.com/vmp/btn/BNUJHIHXAFQ73" method="post" target="_blank" rel="noopener">
+					<strong id="price-ch">CHF 32.40 inkl. Porto</strong>
+					<span id="shipping-ch">Versand nur an Adressen in der Schweiz</span>
+					<label>
+						<input type="checkbox" required />
+						Meine Lieferadresse liegt in der Schweiz.
+					</label>
+					<button type="submit" value="submit" aria-label={`Jetzt kaufen – ${BOOK.title} (myPOS, neuer Tab)`} aria-describedby="shipping-ch price-ch">
+						JETZT KAUFEN
+					</button>
+				</form>
 			</div>
 		</div>
 	</section>
@@ -125,21 +135,59 @@ const posts = (await getCollection('blog'))
 		top: 40%;
 		left: 50%;
 		width: 115%;
+		max-width: 100vw;
 		aspect-ratio: 1;
 		transform: translate(-50%, -50%);
 		background: radial-gradient(circle, rgba(245, 242, 239, 0.09), transparent 68%);
 		z-index: -1;
 		pointer-events: none;
 	}
-	.release-badge {
+	.buy-ch {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		text-wrap: balance;
 		font-family: var(--font-sans);
-		font-size: 0.78rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--text-muted);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		padding: 0.35rem 1rem;
+		font-size: 0.95rem;
+	}
+	.buy-ch strong {
+		font-size: 1.15rem;
+	}
+	.buy-ch label {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin: 0.65rem 0 0;
+		text-align: left;
+		font-size: 0.85rem;
+		cursor: pointer;
+	}
+	.buy-ch input {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		padding: 0;
+		margin: 0;
+		accent-color: #fcdb7e;
+		cursor: pointer;
+	}
+	.buy-ch button {
+		margin-top: 0.65rem;
+		min-width: 140px;
+		min-height: 40px;
+		padding: 0 10px;
+		border: none;
+		border-radius: 5px;
+		background-color: #fcdb7e;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 14px;
+		color: #1d262d;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.buy-ch :focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 4px;
 	}
 
 	.about-teaser {
