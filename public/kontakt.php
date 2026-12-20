@@ -129,6 +129,7 @@ $labels = [
     'lesertyp'        => 'Liest am liebsten',
     'format'          => 'Format',
     'vertraulichkeit' => 'Vertraulichkeit bestätigt',
+    'rueckmeldung30'  => 'Rückmeldung innerhalb 30 Tagen zugesagt',
 ];
 
 $skip  = ['_gotcha', '_form', '_subject', '_ts'];
@@ -140,7 +141,11 @@ foreach ($_POST as $key => $value) {
     if ($value === '') continue;
     $label = $labels[$key] ?? ucfirst($key);
     if ($key === 'vertraulichkeit') $value = 'Ja';
+    if ($key === 'rueckmeldung30') $value = 'Ja';
     $lines[] = $label . ': ' . $value;
+}
+if ($formType === 'Testleser' && !isset($_POST['rueckmeldung30'])) {
+    $lines[] = $labels['rueckmeldung30'] . ': Nein';
 }
 $body = implode("\n", $lines) . "\n";
 
